@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Tech Latch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">Tech <span>Latch</span></a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects">Projects</a></li>
+                    <li><a href="/lectures">Lectures</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/tasks">Tasks</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+                <a href="/login" class="login-btn">Login</a>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Signup Section -->
+    <section class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Join Tech Latch community today</p>
+            </div>
+			<div class="role-selection">
+			    <div class="role-option selected" data-role="user">
+			        <input type="radio" name="role" value="user" checked style="display: none;">
+			        <div class="role-icon">👤</div>
+			        <div class="role-label">User</div>
+			    </div>
+			    <div class="role-option" data-role="admin">
+			        <input type="radio" name="role" value="admin" style="display: none;">
+			        <div class="role-icon">👨‍💼</div>
+			        <div class="role-label">Admin</div>
+			    </div>
+			</div>
+
+            <div id="message" class="message" style="display: none;"></div>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="profession">Profession</label>
+                    <select id="profession" name="profession" required>
+                        <option value="">Select your profession</option>
+                        <option value="STUDENT">Student</option>
+                        <option value="ENGINEER">Engineer</option>
+                        <option value="RESEARCHER">Researcher</option>
+                        <option value="HOBBYIST">Hobbyist</option>
+                        <option value="EDUCATOR">Educator</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                    <div id="passwordMatch" class="password-match"></div>
+                </div>
+
+                <button type="submit" class="auth-btn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="/login">Sign in here</a></p>
+            </div>
+        </div>
+    </section>
+	
+    <script src="/js/auth.js"></script>
+</body>
+</html>

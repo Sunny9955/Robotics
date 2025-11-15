@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lectures - Tech Latch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/lectures.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">Tech <span>Latch</span></a>
+                <ul class="nav-links">
+                    <li><a href="/index">Home</a></li>
+                    <li><a href="/projects">Projects</a></li>
+                    <li><a href="/lectures" class="active">Lectures</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/tasks">Tasks</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+                <a href="/lectures" class="login-btn">Login</a>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Video Lectures</h1>
+            <p>Learn from our comprehensive collection of lectures covering robotics, AI, and embedded systems.</p>
+        </div>
+    </section>
+
+    <!-- Lectures Section -->
+    <section class="section">
+        <div class="container">
+            <!-- Lectures Header with Add Button -->
+            <div class="lectures-header">
+                <h2>Available Lectures</h2>
+                <a href="/addlecture" class="add-lecture-btn hidden" id="addLectureBtn">
+                    <i class="fas fa-plus"></i> Add Lecture
+                </a>
+            </div>
+
+            <!-- Lectures Grid -->
+            <div class="lectures-grid" id="lecturesContainer">
+                <!-- Lectures will be loaded dynamically from backend -->
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i> Loading lectures...
+            </div>
+
+            <!-- No Lectures Message -->
+            <div id="noLecturesMessage" class="no-lectures-message hidden">
+                <i class="fas fa-video" style="font-size: 4rem; margin-bottom: 1rem; color: #ddd;"></i>
+                <h3>No Lectures Available</h3>
+                <p>There are no lectures available at the moment. Please check back later.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tech Latch</h3>
+                    <p>Exploring the world of robotics, AI, and embedded systems through hands-on projects and educational content.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="lectures.html">Lectures</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Code Examples</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@techlatch.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Innovation City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Tech Latch. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/lectures.js"></script>
+</body>
+</html>

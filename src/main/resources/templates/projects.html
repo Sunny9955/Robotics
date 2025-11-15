@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Tech Latch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        /* Additional Styles for Projects Page */
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .projects-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 2px solid var(--secondary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .project-level {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .level-beginner {
+            background-color: #e8f6ef;
+            color: var(--success);
+        }
+        
+        .level-intermediate {
+            background-color: #fef9e7;
+            color: var(--warning);
+        }
+        
+        .level-advanced {
+            background-color: #fdedec;
+            color: var(--accent);
+        }
+        
+        .project-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .project-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .load-more {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        /* Add Project Button Styles */
+        .add-project-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .add-project-btn:hover {
+            background-color: #d63031;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Loading and Error States */
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.2rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .no-projects-message {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #d32f2f;
+            grid-column: 1 / -1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">Tech <span>Latch</span></a>
+                <ul class="nav-links">
+                    <li><a href="/index">Home</a></li>
+                    <li><a href="/projects" class="active">Projects</a></li>
+                    <li><a href="/lectures">Lectures</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/tasks">Tasks</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+                <a href="/projects" class="login-btn">Login</a>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Projects</h1>
+            <p>Explore our collection of robotics, AI, and embedded systems projects from beginner to advanced levels.</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section projects">
+        <div class="container">
+            <!-- Projects Header with Add Button -->
+            <div class="projects-header">
+                <h2>Featured Projects</h2>
+                <a href="/addproject" class="add-project-btn hidden" id="addProjectBtn">
+                    <i class="fas fa-plus"></i> Add Project
+                </a>
+            </div>
+
+            <!-- Projects Filter -->
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="beginner">Beginner</button>
+                <button class="filter-btn" data-filter="intermediate">Intermediate</button>
+                <button class="filter-btn" data-filter="advanced">Advanced</button>
+                <button class="filter-btn" data-filter="robotics">Robotics</button>
+                <button class="filter-btn" data-filter="ai">AI & ML</button>
+                <button class="filter-btn" data-filter="iot">IoT</button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i> Loading projects...
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="projects-grid" id="projectsContainer">
+                <!-- Projects will be loaded dynamically from backend -->
+            </div>
+
+            <!-- No Projects Message -->
+            <div id="noProjectsMessage" class="no-projects-message hidden">
+                <i class="fas fa-project-diagram" style="font-size: 4rem; margin-bottom: 1rem; color: #ddd;"></i>
+                <h3>No Projects Available</h3>
+                <p>There are no projects available at the moment. Please check back later.</p>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more">
+                <button class="btn btn-outline hidden" id="loadMoreBtn">Load More Projects</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section" style="background-color: var(--primary); color: white;">
+        <div class="container">
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <h2 style="margin-bottom: 20px;">Stay Updated with New Projects</h2>
+                <p style="margin-bottom: 30px; opacity: 0.9;">Subscribe to our newsletter to get notified when we release new projects and tutorials.</p>
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <input type="email" placeholder="Enter your email" style="padding: 12px 15px; border: none; border-radius: 4px; flex: 1; min-width: 250px;">
+                    <button class="btn btn-accent">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tech Latch</h3>
+                    <p>Exploring the world of robotics, AI, and embedded systems through hands-on projects and educational content.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="lectures.html">Lectures</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Code Examples</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@techlatch.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Innovation City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Tech Latch. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/projects.js"></script>
+</body>
+</html>

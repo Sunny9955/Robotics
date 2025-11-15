@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task - Tech Latch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/addtask.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">Tech <span>Latch</span></a>
+                <ul class="nav-links">
+                    <li><a href="/index">Home</a></li>
+                    <li><a href="/projects">Projects</a></li>
+                    <li><a href="/lectures">Lectures</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/tasks">Tasks</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+                <a href="/tasks" class="login-btn">Login</a>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Add New Task</h1>
+            <p>Create a new learning task or challenge for the Tech Latch community.</p>
+        </div>
+    </section>
+
+    <!-- Add Task Form Section -->
+    <section class="section add-task">
+        <div class="container">
+            <div class="form-container">
+                <form id="addTaskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" name="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskDescription">Task Description *</label>
+                        <textarea id="taskDescription" name="description" rows="5" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskDifficulty">Difficulty Level *</label>
+                            <select id="taskDifficulty" name="difficulty" required>
+                                <option value="">Select Level</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="taskCategory">Category *</label>
+                            <select id="taskCategory" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="arduino">Arduino</option>
+                                <option value="raspberry-pi">Raspberry Pi</option>
+                                <option value="robotics">Robotics</option>
+                                <option value="ai-ml">AI & ML</option>
+                                <option value="iot">IoT</option>
+                                <option value="embedded">Embedded Systems</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskDuration">Estimated Duration (hours)</label>
+                            <input type="number" id="taskDuration" name="duration" min="1" max="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="taskPoints">Points Reward</label>
+                            <input type="number" id="taskPoints" name="points" min="10" max="1000" value="100">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskInstructions">Step-by-Step Instructions *</label>
+                        <textarea id="taskInstructions" name="instructions" rows="8" required placeholder="Provide detailed step-by-step instructions for completing this task..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskRequirements">Requirements & Prerequisites</label>
+                        <textarea id="taskRequirements" name="requirements" rows="4" placeholder="List any hardware, software, or knowledge prerequisites..."></textarea>
+                    </div>
+                    
+                    
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-accent" id="submitBtn">
+                            <span>Add Task</span>
+                            <div class="loading-spinner" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tech Latch</h3>
+                    <p>Exploring the world of robotics, AI, and embedded systems through hands-on projects and educational content.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="lectures.html">Lectures</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Code Examples</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@techlatch.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Innovation City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Tech Latch. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/addtask.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Tech Latch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">Tech <span>Latch</span></a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/projects">Projects</a></li>
+                    <li><a href="/lectures">Lectures</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/tasks">Tasks</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+               <!---- <a href="/profile" class="login-btn">Profile</a>-->
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-container">
+        <div class="container">
+            <div class="profile-content">
+                <!-- Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-avatar" id="userAvatar">
+                        JD
+                    </div>
+                    <h1 class="profile-name" id="userName">John Doe</h1>
+                    <p class="profile-email" id="userEmail">john.doe@example.com</p>
+                    <span class="profile-role" id="userRole">Student</span>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="completedProjects">8</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="enrolledCourses">12</span>
+                            <span class="stat-label">Courses</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="userLevel">Intermediate</span>
+                            <span class="stat-label">Level</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-accent" style="width: 100%; margin-bottom: 15px;">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                    <button class="btn" style="width: 100%; background: #6c757d;" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+
+                <!-- Main Content -->
+                <div class="profile-main">
+                    <!-- Personal Information -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2>Personal Information</h2>
+                            <button class="edit-btn" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                        </div>
+
+                        <!-- Display Info -->
+                        <div id="displayInfo">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">First Name</div>
+                                    <div class="info-value" id="displayFirstName">John</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Last Name</div>
+                                    <div class="info-value" id="displayLastName">Doe</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Email</div>
+                                    <div class="info-value" id="displayEmail">john.doe@example.com</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Profession</div>
+                                    <div class="info-value" id="displayProfession">Student</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Member Since</div>
+                                    <div class="info-value" id="displayJoinDate">January 15, 2024</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Skill Level</div>
+                                    <div class="info-value" id="displayLevel">Intermediate</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Edit Form -->
+                        <form id="editForm" class="edit-form">
+                            <div class="info-grid">
+                                <div class="form-group">
+                                    <label for="editFirstName">First Name</label>
+                                    <input type="text" id="editFirstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editLastName">Last Name</label>
+                                    <input type="text" id="editLastName" name="lastName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editEmail">Email</label>
+                                    <input type="email" id="editEmail" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editProfession">Profession</label>
+                                    <select id="editProfession" name="profession" required>
+                                        <option value="STUDENT">Student</option>
+                                        <option value="ENGINEER">Engineer</option>
+                                        <option value="RESEARCHER">Researcher</option>
+                                        <option value="HOBBYIST">Hobbyist</option>
+                                        <option value="EDUCATOR">Educator</option>
+                                        <option value="OTHER">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="save-btn">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                                <button type="button" class="cancel-btn" id="cancelEditBtn">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Learning Progress -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2>Learning Progress</h2>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span class="progress-title">Arduino Basics</span>
+                                <span class="progress-percent">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="85"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span class="progress-title">ROS Fundamentals</span>
+                                <span class="progress-percent">60%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="60"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span class="progress-title">Python for Robotics</span>
+                                <span class="progress-percent">45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-progress="45"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2>Recent Activity</h2>
+                        </div>
+                        
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Completed Arduino Robot Project</div>
+                                    <div class="activity-time">2 hours ago</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Watched ROS Lecture</div>
+                                    <div class="activity-time">1 day ago</div>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Submitted Task #5</div>
+                                    <div class="activity-time">2 days ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Projects -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2>My Projects</h2>
+                        </div>
+                        
+                        <div class="projects-grid">
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <h3 class="project-title">Autonomous Robot</h3>
+                                    <span class="project-status status-completed">Completed</span>
+                                </div>
+                                <p class="project-desc">Built an autonomous navigation robot using Arduino and ultrasonic sensors.</p>
+                            </div>
+                            
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <h3 class="project-title">Smart Home System</h3>
+                                    <span class="project-status status-in-progress">In Progress</span>
+                                </div>
+                                <p class="project-desc">Creating an IoT-based smart home automation system.</p>
+                            </div>
+                            
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <h3 class="project-title">Drone Controller</h3>
+                                    <span class="project-status status-not-started">Not Started</span>
+                                </div>
+                                <p class="project-desc">Plan to build a custom drone flight controller.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+	
+    <script src="/js/auth.js"></script>
+</body>
+</html>

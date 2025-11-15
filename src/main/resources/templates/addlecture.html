@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Lecture - Tech Latch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/addlecture.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="/index" class="logo">Tech <span>Latch</span></a>
+                <ul class="nav-links">
+                    <li><a href="/index">Home</a></li>
+                    <li><a href="/projects">Projects</a></li>
+                    <li><a href="/lectures">Lectures</a></li>
+                    <li><a href="/blog">Blog</a></li>
+                    <li><a href="/tasks">Tasks</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+                <a href="/lectures" class="login-btn">Login</a>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Add New Lecture</h1>
+            <p>Create a new video lecture for the learning platform.</p>
+        </div>
+    </section>
+
+    <!-- Add Lecture Form Section -->
+    <section class="section">
+        <div class="container">
+            <div class="form-container">
+                <form id="addLectureForm" class="lecture-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="lectureTitle">Lecture Title *</label>
+                        <input type="text" id="lectureTitle" name="title" required placeholder="Enter lecture title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lectureDescription">Description *</label>
+                        <textarea id="lectureDescription" name="description" required placeholder="Enter lecture description" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lectureDuration">Duration *</label>
+                            <input type="text" id="lectureDuration" name="duration" required placeholder="e.g., 45 min, 1 hr 30 min">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lectureCategory">Category *</label>
+                            <select id="lectureCategory" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="robotics">Robotics</option>
+                                <option value="ai">Artificial Intelligence</option>
+                                <option value="programming">Programming</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="iot">IoT</option>
+                                <option value="computer-vision">Computer Vision</option>
+                                <option value="ros">ROS</option>
+                                <option value="arduino">Arduino</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lectureVideoUrl">Video URL *</label>
+                        <input type="url" id="lectureVideoUrl" name="video" required placeholder="https://www.youtube.com/watch?v=..." pattern="https://.*">
+                        <small class="help-text">Enter YouTube, Vimeo, or direct video URL</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lectureThumbnail">Upload Thumbnail Image *</label>
+                        <input type="file" id="lectureThumbnail" name="Thumbnail_Image" accept="image/*" required>
+                        <small class="help-text">Required: JPEG, PNG, or GIF files only (Max 5MB)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lectureTags">Tags</label>
+                        <input type="text" id="lectureTags" name="tag" placeholder="Enter tags separated by commas">
+                        <small class="help-text">e.g., robotics, arduino, sensors, programming</small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancelBtn" class="btn btn-outline">Cancel</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary">
+                            <span>Add Lecture</span>
+                            <div class="loading-spinner" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Tech Latch</h3>
+                    <p>Exploring the world of robotics, AI, and embedded systems through hands-on projects and educational content.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/index">Home</a></li>
+                        <li><a href="/projects">Projects</a></li>
+                        <li><a href="/lectures">Lectures</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/about">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Code Examples</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@techlatch.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Innovation City</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Tech Latch. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/addlecture.js"></script>
+</body>
+</html>
